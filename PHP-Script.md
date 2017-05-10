@@ -1,5 +1,3 @@
-** Work in progress**
-
 ---------------------------------------
 
 - [**Overview**](#overview)
@@ -355,7 +353,8 @@ $tg = new TableGear(array(
 
 Okay...that's all good, but what if you're using sequential numbers, and don't want to write out an entire array? Or if the array values need to be relative to the data? If you pass a parameter string specifying increment[sub], you can have a select automatically filled out for you! sub represents the sub-parameters, which are:
 
-|Sub|Default|Description|Hints|
+|Sub|Default|Description|
+|---|-------|-----------|
 |min|Negative Infinity|The minimum value possible.|
 |max|Infinity|The maximum value possible.|
 |step|1|The amount that each option element increments. If step is 10, the elements will climb by tens: 10, 20, 30, etc.|
@@ -433,51 +432,52 @@ As you can see, increment is a powerful tool for quickly injecting incremented s
 
 But wait, it gets even better! Although increment requires numeric values to be incrementable, data formatting can be applied on top of this to change the way this data is represented. For example, if you had a "date" field in your database that was in TIMESTAMP format, you could use increment to create select elements that increment the timestamp by 86400, and apply a "date" data format on top. The result would be a select element that increments by days (i.e. "December 25, 2008", "December 26, 2008", "December 27, 2008", etc.)!
 
-Data Formatting
+### Data Formatting
 
 If the data sitting in your database is exactly the way you want it to be displayed, consider yourself lucky. More likely, it is in a format that makes it easy to work with as data, but needs to be formatted to make sense to a user. The formatting option helps get the data into common formats before it is sent to the browser. There are currently four data format types, date, currency, numeric, and memory, which are passed as a parameter string. Sub-parameters are as follows:
 
-Parameter	Sub	Default	Description	Hints
-date	string	"F j, Y"	Specifies a date format for use with PHP's date() function. For more information on how to use this format, have a look at the PHP documentation. The default will output dates in the following format: March 10, 2004.	*
-currency	precision	2	The precision to round the number to.	*
-pad	false	When true, pads the result to the value specified in precision.	*
-nocommas	false	When true, will prevent commas from being added to the number.	
-prefix	null	A prefix for the currency, such as the dollar sign "$".	*
-suffix	null	A suffix for the currency, such as "USD".
-numeric	number	0	The precision to round the number to.	*
-memory	auto	false	When true, the data will be displayed in its most appropriate unit. For example, "14,324,242,234b" would be displayed as "14gb".	
-decimals	0	The precision to round the number to.	*
-unit	"b"	The unit that the memory is in. May also be written out (i.e. kilobytes).	
-small	false	Unless this is set to true, megabyte and kilobyte values will automatically be rounded off.	*
-capital	false	Makes the unit all caps: "MB".	
-camel	false	Makes the unit camel case: "Mb".	
-space	false	Adds a space between the number and the unit: "24 kb".	
+|Parameter|Sub|Default|Description|
+|---------|---|-------|-----------|
+|date|string|"F j, Y"|Specifies a date format for use with PHP's date() function. For more information on how to use this format, have a look at the PHP documentation. The default will output dates in the following format: March 10, 2004.|
+|currency|precision|2|The precision to round the number to.|
+|pad|false|When true, pads the result to the value specified in precision.|
+|nocommas|false|When true, will prevent commas from being added to the number.|
+|prefix|null|A prefix for the currency, such as the dollar sign "$".|
+|suffix|null|A suffix for the currency, such as "USD".
+|numeric|number|0|The precision to round the number to.|
+|memory|auto|false|When true, the data will be displayed in its most appropriate unit. For example, "14,324,242,234b" would be displayed as "14gb".|
+|decimals|0|The precision to round the number to.|
+|unit|"b"|The unit that the memory is in. May also be written out (i.e. kilobytes).|
+|small|false|Unless this is set to true, megabyte and kilobyte values will automatically be rounded off.|
+|capital|false|Makes the unit all caps: "MB".|
+|camel|false|Makes the unit camel case: "Mb".|
+|space|false|Adds a space between the number and the unit: "24 kb".|
+
 Let's try a simple example. We have a field "cost" in our database that needs to be put into the format "$X.XX USD". The formatting option itself takes a column object, so we give it:
 
-
+```php
 $tg = new TableGear(array(
   "formatting" => array(
     "cost" => "currency[prefix=$,suffix= USD,pad]"
     )
   )
 ));
-        
+```
 
 When data occurs in the "cost" column of our table, it will be formatted to make sense as currency:
 
-
-1.99    $1.99 USD
-4679.23  $4,679.23 USD
-4    $4.00 USD
-55234    $55,234.00 USD
-
-        
+```
+1.99    -> $1.99 USD
+4679.23 -> $4,679.23 USD
+4       -> $4.00 USD
+55234   -> $55,234.00 USD
+```
 
 Note that currency is rounded to two decimal places by default, and that pad is adding .00 to our data to pad it out. Also note the extra space in the suffix. The other formats work in the same way. For special cases, or other formats that aren't covered by formatting, use data transforms instead.
 
 One of the cool features of the TableGear package is that after a data format is specified, it will be applied in all client-server interaction. This means that not only will data initially appear in the right format when the page is loaded, but data updated through AJAX requests will have the format applied as well. In addition, totals will also automatically have the formatting applied for that column, so you won't have to worry about them, either.
 
-Data Transforms
+### Data Transforms
 
 The formatting option is designed to handle situations where your raw data needs to be tweaked just a bit to be understandable to the user. But what about situations where the data in your database is just a reference – something that would make no sense to display to the user in the first place?
 
@@ -485,7 +485,7 @@ A good example of this is filenames. Let's say you have a database table called 
 
 transform is different from formatting in that it doesn't take any parameters. Instead, it accepts an HTML object that contains any additional HTML (or text) that you want to use to transform your data. Inside this HTML object, you specify where your data should occur by using the token {DATA}:
 
-
+```php
 $tg = new TableGear(array(
   "transform" => array(
     "thumbnail" => array(
@@ -498,27 +498,30 @@ $tg = new TableGear(array(
     )
   )
 ));
-        
+```
 
 Let's look at what's going on here. First, just like formatting, we passed transform a column object telling it that we want to transform the data in the column "thumbnail". The object we passed for this column is an HTML object that tells TableGear we want to output an img element in the place that the data would normally occur. The src attribute for this element points to a file on the server, in a directory where we know our thumbnails exist. All that's left is to tell TableGear where to inject the actual filename, using {DATA}. Now, the following HTML will be output where {DATA} would normally occur:
 
 
+```html
 <img src="/path/to/thumbnails/somefile.jpg" alt="My thumbnail." />
-        
+```
 
 ...and somefile.jpg is automatically replaced by the filename in the database...simple! Now we can inject {DATA} anywhere in our HTML (including attributes like "src").
 
 But what else can we do? In addition to {DATA} itself, there are some other tokens that may come in handy:
 
-{DATA}	The data in the database.
-{KEY}	The primary key for the row where {DATA} occurs.
-{FIELD}	The name of the field where {DATA} occurs in the database.
-{COLUMN}	The number of the column where {DATA} occurs in the table.
-{RANDOM}	A random number from 0 to 9999.
-{ASSOCIATED}	A field associated with this data. This one is a bit more complicated... see below.
+|------|-------------------------|
+|{DATA}|The data in the database.|
+|{KEY}|The primary key for the row where {DATA} occurs.|
+|{FIELD}|The name of the field where {DATA} occurs in the database.|
+|{COLUMN}|The number of the column where {DATA} occurs in the table.|
+|{RANDOM}|A random number from 0 to 9999.|
+|{ASSOCIATED}|A field associated with this data. This one is a bit more complicated... see below.|
+
 Let's look at this example again, but using all the tokens together:
 
-
+```php
 $tg = new TableGear(array(
   "transform" => array(
     "thumbnail" => array(
@@ -532,14 +535,14 @@ $tg = new TableGear(array(
     )
   )
 ));
-        
+```
 
 Now, we will get something like:
 
-
+```html
 <img src="/path/to/thumbnails/thumbnail35.jpg?sid=3245" alt="This is thumbnail number 35. 
 In the table, it's in column #3." />
-        
+```
 
 We can now use any (or none) of these available values – just by using the token! As you can see, the token {RANDOM} can be useful to prevent caching.
 
@@ -547,7 +550,7 @@ There is one other token to talk about: {ASSOCIATED}. Although transform takes a
 
 This is complicated to explain, but easy to understand through example. Let's say that as in the previous example, the field "thumbnail" holds the filename of a thumbnail on the server. Additionally, the field "item" holds the name of the item. You can access this information by associating the field:
 
-
+```php
 $tg = new TableGear(array(
   "transform" => array(
     "thumbnail" => array(
@@ -561,31 +564,32 @@ $tg = new TableGear(array(
     )
   )
 ));
-        
+```
 
 This will output something like:
 
-
+```html
 <img src="/path/to/thumbnails/thumbnail35.jpg" alt="Image of Oldskool Betamax VCR" />
-        
+```
 
 Make sure you remember that in the HTML object the parameter is "associate", but the token is {ASSOCIATED} with a "D". Also, note that this will associate that field for all attributes and html inside that HTML object. Since HTML objects are nestable, this means that you can assign one associated field, and reuse it with the {ASSOCIATED} token as much as you want in all your HTML down the line. If you wanted, you could then choose to override the top-level associated field at the last minute by redeclaring "associated" in a nested HTML object. Play around with it – you'll find it's quite flexible.
 
-Input Formats
+### Input Formats
 
 As we've seen, formatting is used when data in the database needs to be in a different format before it can be shown to the user. inputFormat is the opposite – when user inputted data needs to be in a different format before it can be put in the database.
 
 Since computers are not capable of reading minds (yet), the abilities of inputFormat are more limited than formatting. However, it is still quite useful, and almost does feel like mind reading. There are currently five parameters that can be passed to inputFormat:
 
-Parameter	Sub	Default	Description
-date	string	"Y-m-d H:i:s"	Very educated guess of various date formats based on strtotime() plus Asian date formats. The sub-parameter defines the format to be used in the database, and defaults to the standard MySQL format.
-timestamp	none	-	Same as date, but the result will be stored in the database as a TIMESTAMP. Note that PHP timestamps on 32-bit platforms only support dates between 1901 and 2038.
-eDate	string	"Y-m-d H:i:s"	These are both the same as date and timestamp, but in the case of the ambiguous format XX/XX/YY(YY), defaults to English (European) date formats over US ones. This means that 1/4/2008 will be "April 1, 2008", not "January 4, 2008".
-eTimestamp	none	-
-numeric	none	-	This will get a numeric value from user input. This means that the input "$53,244.25 US dollars" would result in the numeral 53244.25.
-Let's say we want to have a field in our database called "purchase_date" that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: "Monday January 1, 2008". As with formatting and transform, we begin by passing a column object:
+|Parameter|Sub|Default|Description|
+|---------|---|-------|-----------|
+|date|string|"Y-m-d H:i:s"|Very educated guess of various date formats based on strtotime() plus Asian date formats. The sub-parameter defines the format to be used in the database, and defaults to the standard MySQL format.|
+|timestamp|none|-|Same as date, but the result will be stored in the database as a TIMESTAMP. Note that PHP timestamps on 32-bit platforms only support dates between 1901 and 2038.|
+|eDate|string|"Y-m-d H:i:s"|These are both the same as date and timestamp, but in the case of the ambiguous format XX/XX/YY(YY), defaults to English (European) date formats over US ones. This means that 1/4/2008 will be "April 1, 2008", not "January 4, 2008".|
+|eTimestamp|none|-|
+|numeric|none|-|This will get a numeric value from user input. This means that the input "$53,244.25 US dollars" would result in the numeral 53244.25.|
+|Let's say we want to have a field in our database called "purchase_date" that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: "Monday January 1, 2008". As with formatting and transform, we begin by passing a column object:|
 
-
+```php
 $tg = new TableGear(array(
   "inputFormat" => array(
     "purchase_date" => "date[l F j, Y]"
@@ -593,7 +597,7 @@ $tg = new TableGear(array(
     )
   )
 ));
-        
+```
 
 The parameter we passed for "purchase_date" tells TableGear that we want to accept user input in a date format, and store it in the database in the format l F j, Y, which is a format for PHP's date() function (for more information on this format, see the PHP documentation). If we had simply passed date as our parameter without the square brackets, the data would be stored in the standard MySQL format.
 
@@ -601,21 +605,21 @@ Now any input in the "purchase_date" field will be interpreted as a date! This m
 
 Really, though, this only scratches the surface. Other acceptable input includes: "today", "tomorrow", "next Tuesday", "24 hours ago", "+1 month", and "2002年1月3日" (standard Japanese/Chinese format using both half-width and full-width numbers). If you are expecting input in English/European formats (i.e. 3/1/2003 for January 3), you can pass eDate or eTimestamp instead.
 
-Callback Functions
+### Callback Functions
 
 In many cases, updating your data simply requires changing the database. However, there are a few other situations when other actions need to be taken in addition to updating the table itself.
 
 One such situation is when the data is pointing to files on the server. If you were to, for example, delete a row in the database, you would also want to delete the file that the data was linked to. callback can help you do this. There are three types of callback:
 
-Type	Description
-onUpdate	Performed every time the database is updated.
-onDelete	Performed every time a row is delete from the database.
-onInsert	Performed every time a row is inserted into the database.
+|Type|Description|
+|onUpdate|Performed every time the database is updated.|
+|onDelete|Performed every time a row is delete from the database.|
+|onInsert|Performed every time a row is inserted into the database.|
+
 To use callback functions, you need to define them outside the TableGear constructor, then pass a reference to them as a string. Let's try an example that will help with the problem defined above – deleting files referenced by data in the database:
 
-
+```php
 function foo($key, $previous, $updated, $ref){
-
   unlink("/path/to/file/thumbnail" . $key . ".jpg");
 }
 
@@ -626,7 +630,7 @@ $tg = new TableGear(array(
     )
   )
 ));
-        
+```
 
 This code will tell TableGear that every time a row is deleted from the database, call function "foo", so that you can delete the file. The function will be passed 4 arguments. $key is the primary key for the affected row, $previous is an object holding the previous data (more below), $updated is the updated data (in the case of update and insert only), and $ref is a reference to the TableGear instance.
 
@@ -634,9 +638,8 @@ You will probably notice that in this code we are assuming our "thumbnail" files
 
 However, there is one "gotcha" for the "onDelete" callback function. If we are simply deleting the data, we won't know what was in the row before we delete it. For this somewhat special case, pass the getPrevious parameter inside callback to grab the data in the row before it is affected and pass it to the callback function, like this:
 
-
+```php
 function foo($key, $previous, $updated, $ref){
-
   unlink("/path/to/file/" . $previous["filename"]);
 }
 
@@ -648,25 +651,28 @@ $tg = new TableGear(array(
     "getPrevious" => true
   )
 ));
-        
+```
 
 Now the $previous object will be populated with the data from the row we have just deleted. If you don't turn on getPrevious, $previous will be null.
 
 The cool thing is that these callback functions will be performed even for AJAX requests. This means that we can apply TableGear.js to a table with filename references, change the filenames at will, and our callback function will make sure the actual files on the server are renamed to keep up (all without a page refresh!).
 
-Pagination
+### Pagination
 
 New to version 1.2, you can now paginate your table! Very good for huge databases with large amounts of data, especially as TableGear can slow down with excessively large data sets. In its simplest form, pagination requires an object with the parameter perPage, which is the number of rows on each page:
 
+```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage" => 10
     )
   )
 );
+```
 
 In addition to perPage, you can also pass in prev and next as the text for your "prev" and "next" links. Finally, the param linkCount is the amount of numbered page links on each side of the current page. The default of 5 will produce a maximum of five links on either side of the current page.
 
+```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage"  => 10,
@@ -676,3 +682,4 @@ $tg = new TableGear(array(
     )
   )
 );
+```
