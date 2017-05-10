@@ -1,4 +1,3 @@
----------------------------------------
 
 - [**Overview**](#overview)
 - [**Requirements**](#requirements)
@@ -12,8 +11,6 @@
 - [**Data Transforms**](#data-transforms)
 - [**Input Formats**](#input-formats)
 - [**Callback**](#callback)
-
----------------------------------------
 
 
 # TableGear PHP
