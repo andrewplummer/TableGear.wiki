@@ -21,7 +21,7 @@ Either jQuery `1.4.2` or MooTools version `1.2.1` or greater. Interaction with a
 
 ### Getting Started
 
-To begin working with TableGear.js, you must first link to it and the MooTools source file (make sure MooTools comes first), and create a new instance of TableGear using the id of your table.
+To begin working with TableGear.js, you must first link to it and the jQuery/MooTools source file (make sure it comes first), and create a new instance of TableGear using the id of your table.
 
 Your HTML table should have a thead and a tbody element. Sortable columns should have the class name sortable in their header (the th element).
 
@@ -42,7 +42,7 @@ Your HTML table should have a thead and a tbody element. Sortable columns should
   <!-- More rows here -->
 </tbody>
 </table>
-<script type="text/javascript" src="/path/to/MooTools.js"></script>
+<script type="text/javascript" src="/path/to/jqueryormootools.js"></script>
 <script type="text/javascript" src="/path/to/TableGear.js"></script>
 <script type="text/javascript">
 
