@@ -78,7 +78,7 @@ You can use TableGear to make any HTML table sortable, as in the above example. 
 
 If you're using TableGear.php, your data will now be editable! If not, you will have to create a server-side script to handle the AJAX calls.
 
-When working with TableGear.php, the default id for the table is tgTable. Also, although you can specify the action attribute of your form, it will by default be the same page. This is because TableGear automatically handles all submitted data, both AJAX and manual POST, as well!
+When working with TableGear.php, the default id for the table is `tgTable`. Also, although you can specify the action attribute of your form, it will by default be the same page. This is because TableGear automatically handles all submitted data, both AJAX and manual `POST`, as well!
 
 ## Options
 
