@@ -196,7 +196,7 @@ In addition to names and numbers, you can also pass the constants EDIT or DELETE
 Note that the data that is passed to each column, in this case "Quantity", and "I'm Column Three!", is contextual. Here it is a string, but depending on what is required it could be an array or another object.
 
 
-HTML Object - HTML objects are a very cool feature of TableGear, and can be a very powerful tool. They are objects that represent an HTML element. Each HTML object has three properties: `tag` specifies the element's tag name, `attrib` the element's attributes, and `html` holds the contents. What's cool about these objects is that they are nestable. This means that at any point where HTML objects are allowed, you can have as much of your own custom HTML as you want!
+HTML Object - HTML objects can be a very powerful tool. They are objects that represent an HTML element. Each HTML object has three properties: `tag` specifies the element's tag name, `attrib` the element's attributes, and `html` holds the contents. These objects are nestable, which means that at any point where HTML objects are allowed, you can have as much of your own custom HTML as you want!
 
 The best example of this is the custom option, which lets you put custom tags at key points. Let's say you wanted to insert complex, nested HTML elements just inside the form tag:
 
@@ -599,16 +599,17 @@ Make sure you remember that in the HTML object the parameter is `associate`, but
 
 As we've seen, formatting is used when data in the database needs to be in a different format before it can be shown to the user. inputFormat is the opposite – when user inputted data needs to be in a different format before it can be put in the database.
 
-Since computers are not capable of reading minds (yet), the abilities of inputFormat are more limited than formatting. However, it is still quite useful, and almost does feel like mind reading. There are currently five parameters that can be passed to inputFormat:
+The abilities of `inputFormat` are more limited than formatting. However, it is still quite useful, and almost does feel like mind reading. There are currently five parameters that can be passed to inputFormat:
 
 |Parameter|Sub|Default|Description|
 |---------|---|-------|-----------|
-|date|string|"Y-m-d H:i:s"|Very educated guess of various date formats based on strtotime() plus Asian date formats. The sub-parameter defines the format to be used in the database, and defaults to the standard MySQL format.|
+|date|string|`Y-m-d H:i:s`|Educated guess of various date formats based on `strtotime` plus Asian date formats. The sub-parameter defines the format to be used in the database, and defaults to the standard MySQL format.|
 |timestamp|none|-|Same as date, but the result will be stored in the database as a TIMESTAMP. Note that PHP timestamps on 32-bit platforms only support dates between 1901 and 2038.|
-|eDate|string|"Y-m-d H:i:s"|These are both the same as date and timestamp, but in the case of the ambiguous format XX/XX/YY(YY), defaults to English (European) date formats over US ones. This means that 1/4/2008 will be "April 1, 2008", not "January 4, 2008".|
+|eDate|string|`Y-m-d H:i:s`|These are both the same as date and timestamp, but in the case of the ambiguous format XX/XX/YY(YY), defaults to English (European) date formats over US ones. This means that 1/4/2008 will be `April 1, 2008`, not `January 4, 2008`.|
 |eTimestamp|none|-|
-|numeric|none|-|This will get a numeric value from user input. This means that the input "$53,244.25 US dollars" would result in the numeral 53244.25.|
-|Let's say we want to have a field in our database called `purchase_date` that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: "Monday January 1, 2008". As with formatting and transform, we begin by passing a column object:|
+|numeric|none|-|This will get a numeric value from user input. This means that the input `$53,244.25 US dollars` would result in the numeral 53244.25.|
+
+Let's say we want to have a field in our database called `purchase_date` that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: `Monday January 1, 2008`. As with formatting and transform, we begin by passing a column object:|
 
 ```php
 $tg = new TableGear(array(
@@ -633,6 +634,7 @@ In many cases, updating your data simply requires changing the database. However
 One such situation is when the data is pointing to files on the server. If you were to, for example, delete a row in the database, you would also want to delete the file that the data was linked to. callback can help you do this. There are three types of callback:
 
 |Type|Description|
+|----|-----------|
 |onUpdate|Performed every time the database is updated.|
 |onDelete|Performed every time a row is delete from the database.|
 |onInsert|Performed every time a row is inserted into the database.|
@@ -653,11 +655,11 @@ $tg = new TableGear(array(
 ));
 ```
 
-This code will tell TableGear that every time a row is deleted from the database, call function `foo`, so that you can delete the file. The function will be passed 4 arguments. $key is the primary key for the affected row, $previous is an object holding the previous data (more below), $updated is the updated data (in the case of update and insert only), and $ref is a reference to the TableGear instance.
+This code will tell TableGear that every time a row is deleted from the database, call function `foo`, so that you can delete the file. The function will be passed 4 arguments. $key is the primary key for the affected row, `$previous` is an object holding the previous data (more below), $updated is the updated data (in the case of update and insert only), and $ref is a reference to the TableGear instance.
 
-You will probably notice that in this code we are assuming our `thumbnail` files are neatly based on the primary key of the database. This would be ideal, but it may be possible that the files are randomly named on the server. In this case, we need to know what the previous filename was in order to delete it. We can use the $previous object to get this data.
+You will probably notice that in this code we are assuming our `thumbnail` files are neatly based on the primary key of the database. This would be ideal, but it may be possible that the files are randomly named on the server. In this case, we need to know what the previous filename was in order to delete it. We can use the `$previous` object to get this data.
 
-However, there is one "gotcha" for the `onDelete` callback function. If we are simply deleting the data, we won't know what was in the row before we delete it. For this somewhat special case, pass the getPrevious parameter inside callback to grab the data in the row before it is affected and pass it to the callback function, like this:
+However, there is one "gotcha" for the `onDelete` callback function. If we are simply deleting the data, we won't know what was in the row before we delete it. For this somewhat special case, pass the `getPrevious` parameter inside callback to grab the data in the row before it is affected and pass it to the callback function, like this:
 
 ```php
 function foo($key, $previous, $updated, $ref){
@@ -674,23 +676,26 @@ $tg = new TableGear(array(
 ));
 ```
 
-Now the $previous object will be populated with the data from the row we have just deleted. If you don't turn on getPrevious, $previous will be null.
+Now the $previous object will be populated with the data from the row we have just deleted. If you don't turn on `getPrevious`, `$previous` will be null.
 
-The cool thing is that these callback functions will be performed even for AJAX requests. This means that we can apply TableGear.js to a table with filename references, change the filenames at will, and our callback function will make sure the actual files on the server are renamed to keep up (all without a page refresh!).
+These callback functions will be performed even for AJAX requests. This means that we can apply TableGear.js to a table with filename references, change the filenames at will, and our callback function will make sure the actual files on the server are renamed to keep up (all without a page refresh!).
 
-Pagination
+### Pagination
 
 New to version 1.2, you can now paginate your table! Very good for huge databases with large amounts of data, especially as TableGear can slow down with excessively large data sets. In its simplest form, pagination requires an object with the parameter perPage, which is the number of rows on each page:
 
+```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage" => 10
     )
   )
 );
+```
 
 In addition to perPage, you can also pass in prev and next as the text for your `prev` and `next` links. Finally, the param linkCount is the amount of numbered page links on each side of the current page. The default of 5 will produce a maximum of five links on either side of the current page.
 
+```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage"  => 10,
@@ -700,3 +705,5 @@ $tg = new TableGear(array(
     )
   )
 );
+```
+$tg = new TableGear(array(
