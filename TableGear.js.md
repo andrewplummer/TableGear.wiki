@@ -28,19 +28,19 @@ Your HTML table should have a thead and a tbody element. Sortable columns should
 
 ```html
 <table id="myTable">
-<thead>
-  <tr>
-          <th class="sortable">Header1</th>
-          <th class="sortable">Header2</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-          <td>Data1</td>
-          <td>Data2</td>
-  </tr>
-  <!-- More rows here -->
-</tbody>
+  <thead>
+    <tr>
+      <th class="sortable">Header1</th>
+      <th class="sortable">Header2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Data1</td>
+      <td>Data2</td>
+    </tr>
+    <!-- More rows here -->
+  </tbody>
 </table>
 <script type="text/javascript" src="/path/to/jqueryormootools.js"></script>
 <script type="text/javascript" src="/path/to/TableGear.js"></script>
@@ -58,21 +58,21 @@ You can use TableGear to make any HTML table sortable, as in the above example. 
 
 ```html
 <form action="index.php" method="post">
-<table id="myTable">
-  <thead>
-          <tr>
-                  <th class="sortable">Header1</th>
-                  <th class="sortable">Header2</th>
-          </tr>
-  </thead>
-  <tbody>
-          <tr>
-                  <td class="editable">Data1</td>
-                  <td class="editable">Data2</td>
-          </tr>
-          <!-- More rows here -->
-  </tbody>
-</table>
+  <table id="myTable">
+    <thead>
+      <tr>
+        <th class="sortable">Header1</th>
+        <th class="sortable">Header2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="editable">Data1</td>
+        <td class="editable">Data2</td>
+      </tr>
+      <!-- More rows here -->
+    </tbody>
+  </table>
 </form>
 ```
 
