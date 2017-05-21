@@ -139,6 +139,7 @@ All options are passed to TableGear in the constructor. Much of TableGear's powe
 
 ### Database Options
 
+|----|----------------------------------------------------|
 |host|The database host. Optional (defaults to localhost).|
 |name|The database to select. Required.|
 |username|The database username. Required|
