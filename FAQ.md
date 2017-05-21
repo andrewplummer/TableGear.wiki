@@ -1,8 +1,6 @@
-# FAQ
-
 ### When I edit the table fields, they don't update automatically even though if I refresh the page the data has changed. What gives?
 
-This is a common problem that is easily solved by making sure that the PHP constructor (i.e. new TableGear()) comes before any HTML or other character data in your PHP document. Any HTML that comes before that line will get mixed into the JSON output, which will cause a Javascript error on update.
+This is a common problem that is easily solved by making sure that the PHP constructor (i.e. `new TableGear()`) comes before any HTML or other character data in your PHP document. Any HTML that comes before that line will get mixed into the JSON output, which will cause a Javascript error on update.
 
 Note: To alleviate any confusion, this is the PHP constructor that must come before any output. The Javascript constructor you can place anywhere in the page (after the table).
 
