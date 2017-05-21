@@ -323,7 +323,7 @@ Gets the Javascript necessary to initialize the table. library may be either `jq
 
 The standard features of TableGear are useful, but the advanced features are where it shines. Mastering these features will get you on the road to having total control over your data. All the advanced features except for callback need to be passed custom data types such as: column objects, HTML objects, and parameter strings. For more information on these, see custom data types.
 
-### Adding Select Elements
+### Select Elements
 
 Let's say you have a field `body_parts` in your database, and you want to limit the input for this field to: `head`, `shoulders`, `knees`, and `toes`. This is the perfect job for a select element. You can pass TableGear this select element using the selects option. Use a column object to specify the field, then pass an array to represent the select:
 
