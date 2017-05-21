@@ -150,6 +150,14 @@ All options are passed to TableGear in the constructor. Much of TableGear's powe
 |sort|The field to sort the database on. Add [DESC] after the field name for descending order.|
 |noAutoQuery|Suppresses the first query that automatically fetches all rows. Use this if you plan on limiting your row sets with a custom query.|
 
+| Name | Description |
+|------|-------------|
+|url|Form submit url. Default is PHP_SELF.|
+|method|Form submit method. Default is "post".|
+|id|ID attribute for the form. Default is null.|
+|class|Class attribute for the form. Default is null.|
+|submit|Submit button text. Default is "Update".|
+
 ## Custom Data Types
 
 Object - First off, the term "object" refers to an associative array. PHP does not have object literals – this is just a term of convenience for people who are familiar with Javascript. It also serves to differentiate associative and non-associative arrays. They are generally not mutually compatible, so when an option requires an "object" make sure first that the array really is associative. The most simple option that requires an object is database:
