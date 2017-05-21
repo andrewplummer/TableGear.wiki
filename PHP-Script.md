@@ -222,7 +222,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-Look complicated? Well, it is! Essentially, though, this code is simply saying "inject this custom HTML just inside the form tag". We could even rewrite it to define our HTML object somewhere else, and pass it as a variable:
+This code is simply saying "inject this custom HTML just inside the form tag". We could even rewrite it to define our HTML object somewhere else, and pass it as a variable:
 
 ```php
 $tg = new TableGear(array(
@@ -324,7 +324,7 @@ Gets the Javascript necessary to initialize the table. library may be either `jq
 
 ## Advanced Features
 
-The standard features of TableGear are useful, but the advanced features are what give it MegaPower™. Mastering these features will get you on the road to having total control over your data. All the advanced features except for callback need to be passed custom data types such as: column objects, HTML objects, and parameter strings. For more information on these, see custom data types.
+The standard features of TableGear are useful, but the advanced features are where it shines. Mastering these features will get you on the road to having total control over your data. All the advanced features except for callback need to be passed custom data types such as: column objects, HTML objects, and parameter strings. For more information on these, see custom data types.
 
 ### Adding Select Elements
 
@@ -339,7 +339,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-This will output the following HTML in each "body_parts" cell.
+This will output the following HTML in each `body_parts` cell.
 
 ```html
 <select name="body_parts[KEY]">
@@ -377,7 +377,7 @@ Okay...that's all good, but what if you're using sequential numbers, and don't w
 |---|-------|-----------|
 |min|Negative Infinity|The minimum value possible.|
 |max|Infinity|The maximum value possible.|
-|step|1|The amount that each option element increments. If step is 10, the elements will climb by tens: 10, 20, 30, etc.|
+|step|1|The amount that each option element increments. If step is 10, the elements will climb by tens: 10, 20, 30, etc. This number may also be a fraction.|
 |range|0|The total number of option elements that you want to be inside the select element. Does not have any effect if abs is true.|
 |abs|false|Defines absolute values. When true, option elements will be the same in every cell, otherwise they will be incremented relative to the current data.|
 
@@ -454,24 +454,24 @@ But wait, it gets even better! Although increment requires numeric values to be 
 
 ### Data Formatting
 
-If the data sitting in your database is exactly the way you want it to be displayed, consider yourself lucky. More likely, it is in a format that makes it easy to work with as data, but needs to be formatted to make sense to a user. The formatting option helps get the data into common formats before it is sent to the browser. There are currently four data format types, date, currency, numeric, and memory, which are passed as a parameter string. Sub-parameters are as follows:
+Most data is in a format that makes it easy to work with as data, but needs to be formatted to make sense to a user. The formatting option helps get the data into common formats before it is sent to the browser. There are currently four data format types, date, currency, numeric, and memory, which are passed as a parameter string. Sub-parameters are as follows:
 
 |Parameter|Sub|Default|Description|
 |---------|---|-------|-----------|
-|date|string|"F j, Y"|Specifies a date format for use with PHP's date() function. For more information on how to use this format, have a look at the PHP documentation. The default will output dates in the following format: March 10, 2004.|
-|currency|precision|2|The precision to round the number to.|
+|date|string|`F j, Y`|Specifies a date format for use with PHP's date() function. For more information on how to use this format, have a look at the PHP documentation. The default will output dates in the following format: March 10, 2004. PHP constants like `DATE_RSS` can also be used.|
+|currency|precision|2|The precision to round the number to. Negative values can also be used for less precision.|
 |pad|false|When true, pads the result to the value specified in precision.|
 |nocommas|false|When true, will prevent commas from being added to the number.|
 |prefix|null|A prefix for the currency, such as the dollar sign "$".|
-|suffix|null|A suffix for the currency, such as "USD".
-|numeric|number|0|The precision to round the number to.|
+|suffix|null|A suffix for the currency, such as `USD`.
+|numeric|number|0|The precision to round the number to. Passing null here will insert commas into the numbers.|
 |memory|auto|false|When true, the data will be displayed in its most appropriate unit. For example, "14,324,242,234b" would be displayed as "14gb".|
-|decimals|0|The precision to round the number to.|
+|decimals|0|The precision to round the number to. Negatives numbers will round to less precise units.|
 |unit|"b"|The unit that the memory is in. May also be written out (i.e. kilobytes).|
 |small|false|Unless this is set to true, megabyte and kilobyte values will automatically be rounded off.|
-|capital|false|Makes the unit all caps: "MB".|
-|camel|false|Makes the unit camel case: "Mb".|
-|space|false|Adds a space between the number and the unit: "24 kb".|
+|capital|false|Makes the unit all caps: `MB`.|
+|camel|false|Makes the unit camel case: `Mb`.|
+|space|false|Adds a space between the number and the unit: `24 kb`.|
 
 Let's try a simple example. We have a field `cost` in our database that needs to be put into the format `$X.XX USD`. The formatting option itself takes a column object, so we give it:
 
@@ -531,6 +531,7 @@ Let's look at what's going on here. First, just like formatting, we passed trans
 
 But what else can we do? In addition to {DATA} itself, there are some other tokens that may come in handy:
 
+| Name | Description             |
 |------|-------------------------|
 |{DATA}|The data in the database.|
 |{KEY}|The primary key for the row where {DATA} occurs.|
