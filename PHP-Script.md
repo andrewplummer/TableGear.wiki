@@ -1,3 +1,4 @@
+---------------------------------------
 
 - [**Overview**](#overview)
 - [**Requirements**](#requirements)
@@ -11,6 +12,8 @@
 - [**Data Transforms**](#data-transforms)
 - [**Input Formats**](#input-formats)
 - [**Callback**](#callback)
+
+---------------------------------------
 
 
 # TableGear PHP
@@ -47,7 +50,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-USERNAME, PASSWORD, and DATABASE are the minimum required parameters to be able to connect to the database. By passing a TABLE in the constructor, TableGear will fetch the data from that table automatically.
+`USERNAME`, `PASSWORD`, and `DATABASE` are the minimum required parameters to be able to connect to the database. By passing a `TABLE` in the constructor, TableGear will fetch the data from that table automatically.
 
 Your data is now loaded and ready to go! When you are ready to output it, simply call the getTable() method:
 
@@ -59,7 +62,7 @@ That's it! You now have a valid XHTML table that represents your data.
 
 ### Making the Data Editable
 
-By default, all fields in the table are editable except the auto-incremented primary key (if one exists). If you want to change this, you can pass the constructor the "editable" parameter. This will tell TableGear which fields can be changed. This parameter can be an array containing either field names (as they appear in the database) or column numbers (as they appear in the table). To make all fields editable, simply pass "all":
+By default, all fields in the table are editable except the auto-incremented primary key (if one exists). If you want to change this, you can pass the constructor the `editable` parameter. This will tell TableGear which fields can be changed. This parameter can be an array containing either field names (as they appear in the database) or column numbers (as they appear in the table). To make all fields editable, simply pass `all`:
 
 ```
 $tg = new TableGear(array(
@@ -73,11 +76,11 @@ $tg = new TableGear(array(
 ));
 ```
 
-Changing the "editable" parameter to have even one editable field will immediately have a number of effects. First, instead of just a table, getTable() will output a form with the table inside. Second, it will output form elements (text inputs by default) inside each editable cell, and set the class to "editable". Finally, it will add a column to the left side of the table with checkbox inputs inside. This column is for editing rows, and is for browsers that don't have Javascript. If you don't like the look of these boxes, don't worry, they will be hidden when TableGear.js is applied.
+Changing the `editable` parameter to have even one editable field will immediately have a number of effects. First, instead of just a table, getTable() will output a form with the table inside. Second, it will output form elements (text inputs by default) inside each editable cell, and set the class to `editable`. Finally, it will add a column to the left side of the table with checkbox inputs inside. This column is for editing rows, and is for browsers that don't have Javascript. If you don't like the look of these boxes, don't worry, they will be hidden when TableGear.js is applied.
 
 ### Making the Data Sortable
 
-The "sortable" option also takes the same parameters as "editable": an array with field names or column numbers, or "all".
+The `sortable` option also takes the same parameters as `editable`: an array with field names or column numbers, or `all`.
 
 ```
 $tg = new TableGear(array(
@@ -92,7 +95,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-That's it! Let's review what we've got. We now have a valid XHTML table that is a representation of a table in our database. Even though we haven't applied the Javascript yet, we can already edit the values in our database by checking the box of the rows we want to edit, changing the appropriate field, and clicking on "update". More importantly, the output XHTML is now ready to accept TableGear.js, which will bring everything together!
+That's it! Let's review what we've got. We now have a valid XHTML table that is a representation of a table in our database. Even though we haven't applied the Javascript yet, we can already edit the values in our database by checking the box of the rows we want to edit, changing the appropriate field, and clicking on `update`. More importantly, the output XHTML is now ready to accept TableGear.js, which will bring everything together!
 
 Go on to the final step of applying TableGear.js...
 
@@ -100,24 +103,24 @@ Go on to the final step of applying TableGear.js...
 
 ## Options
 
-All options are passed to TableGear in the constructor. Much of TableGear's power lies in its ability to let you easily customize and transform your data through the use of these options. Most of them require custom data types (read below). Also try clicking on the headers of this table. I wouldn't be much if I didn't make it sortable as well ;)
+All options are passed to TableGear in the constructor. Much of TableGear's power lies in its ability to let you easily customize and transform your data through the use of these options. Most of them require custom data types (read below). Also try clicking on the headers of this table.
 
 |Option|Accepts|Default|Description|
 |------|-------|-------|-----------|
 |database|Object|null|See *Database Options* for more.|
-|form|Object|\*|See *Form Options* for more.|
+|form|Object|null|See *Form Options* for more.|
 |sortable|Column Array or `all`|null|Defines sortable fields.|
 |editable|Column Array or `all`|All except auto increment|Defines editable fields.|
 |selects|Column Object|null|Defines select elements. For each column specified, you can pass an array, an object, or a parameter string. For more information, see adding select elements.|
 |textareas|Column Object|null|Defines textfield elements. For each column specified, you must pass an object of type `rows` (the textfield's "rows" attribute) or `cols` (the textfield's "cols" attribute).|
 |editRowLabel|HTML Object|null|A label for the checkbox elements for editing rows.|
-|deleteRowLabel|HTML Object|null|A label for the checkbox elements for deleting rows.|
+|deleteRowLabel|HTML Object|null|A label for the checkbox elements for deleting rows. If an image element is used here, TableGear.js will turn it into a button for deleting rows.|
 |allowDelete|Boolean|true|When this is set to true, rows can be deleted by clicking on the deleteRowLabel.|
 |autoHeaders|Boolean|true|Automatically gets the headers from the data field names.|
 |readableHeaders|Boolean|true|Creates readable headers from camelCased and underscored field names when "autoHeaders" is on.|
 |processHTTP|Boolean|true|Process data submitted by HTTP. You can turn this off if you need to do this manually.|
-|totals|Column Array or `all`|null|Defines column totals. Totals are placed in the tfoot element.|
-|formatting|Column Object|null|Formats the data before it is output to the browser. For each column specified, you must pass a parameter string. For more information, see data formatting.|
+|totals|Column Array or `all`|null|Defines column totals. Totals are placed in the tfoot element. When you define a total on a column, TableGear will pass it back after each AJAX call, calculating the new total after a field has been edited.|
+|formatting|Column Object|null|Formats the data before it is output to the browser. For each column specified, you must pass a parameter string. For more information, see data formatting. Specifying a data format will also add that data type to the column header's class name. This will let TableGear.js know how to sort it.|
 |inputFormat|Column Object|null|Formats user input before it is sent to the database. For each column specified, you must pass a parameter string. For more information, see input formats. Note: Columns cannot be specified by number.|
 |transform|Column Object|null|Transforms data before it is output to the browser. More customizable than formatting. For each column specified, you must pass an HTML object. For more information, see data transforms.|
 |callback|Object|null|Calls a custom function, referenced by a string, after performing certain actions on the database. For more information, see callback functions. The following callback functions can be specified: `onInsert` Called after a row is inserted. `onUpdate` Called after a row is edited. `onDelete` Called after a row is deleted.|
@@ -134,10 +137,20 @@ All options are passed to TableGear in the constructor. Much of TableGear's powe
 |blockEditable|Boolean|false|Defines block-level (div) elements inside editable cells, instead of the default span elements.|
 |hotText|Column Array|null|Adds compatibility with HotText by adding the class "hotText" to columns. A shortcut for columns.|
 
+### Database Options
+
+|host|The database host. Optional (defaults to localhost).|
+|name|The database to select. Required.|
+|username|The database username. Required|
+|password|The database password. Required but can be blank.|
+|table|Database table to use. Required.|
+|fields|Passing an array here will limit the output to the fields you indicate.|
+|sort|The field to sort the database on. Add [DESC] after the field name for descending order.|
+|noAutoQuery|Suppresses the first query that automatically fetches all rows. Use this if you plan on limiting your row sets with a custom query.|
 
 ## Custom Data Types
 
-Object - First off, when I use the term "object", what I am really talking about is an associative array. PHP does not have object literals – this is just a term of convenience for people who are familiar with Javascript. It also serves to differentiate associative and non-associative arrays. They are generally not mutually compatible, so when an option requires an "object" make sure first that the array really is associative. The most simple option that requires an object is database:
+Object - First off, the term "object" refers to an associative array. PHP does not have object literals – this is just a term of convenience for people who are familiar with Javascript. It also serves to differentiate associative and non-associative arrays. They are generally not mutually compatible, so when an option requires an "object" make sure first that the array really is associative. The most simple option that requires an object is database:
 
 ```php
 $tg = new TableGear(array(
@@ -654,22 +667,19 @@ Now the $previous object will be populated with the data from the row we have ju
 
 The cool thing is that these callback functions will be performed even for AJAX requests. This means that we can apply TableGear.js to a table with filename references, change the filenames at will, and our callback function will make sure the actual files on the server are renamed to keep up (all without a page refresh!).
 
-### Pagination
+Pagination
 
 New to version 1.2, you can now paginate your table! Very good for huge databases with large amounts of data, especially as TableGear can slow down with excessively large data sets. In its simplest form, pagination requires an object with the parameter perPage, which is the number of rows on each page:
 
-```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage" => 10
     )
   )
 );
-```
 
 In addition to perPage, you can also pass in prev and next as the text for your "prev" and "next" links. Finally, the param linkCount is the amount of numbered page links on each side of the current page. The default of 5 will produce a maximum of five links on either side of the current page.
 
-```php
 $tg = new TableGear(array(
   "pagination" => array(
     "perPage"  => 10,
@@ -679,4 +689,5 @@ $tg = new TableGear(array(
     )
   )
 );
-```
+
+© Andrew Plummer
