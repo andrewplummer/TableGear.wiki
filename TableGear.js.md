@@ -4,9 +4,9 @@
 - [**Options**](#options)
 - [**Methods**](#methods)
 - [**Other Features**](#other-features)
-- [**Shortcut Keys**](#shortcut-keys)
-- [**Sortable Data Types**](#sortable-data-types)
-- [**Totals**](#totals)
+  - [**Shortcut Keys**](#shortcut-keys)
+  - [**Sortable Data Types**](#sortable-data-types)
+  - [**Totals**](#totals)
 
 ## Overview
 
