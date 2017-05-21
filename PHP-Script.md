@@ -706,4 +706,3 @@ $tg = new TableGear(array(
   )
 );
 ```
-$tg = new TableGear(array(
