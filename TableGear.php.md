@@ -2,14 +2,15 @@
 - [**Requirements**](#requirements)
 - [**Usage**](#usage)
 - [**Options**](#options)
-- [**Custom Data Types**](#custom-data-types)
+  - [**Custom Data Types**](#custom-data-types)
 - [**Methods**](#methods)
 - [**Advanced Features**](#advanced-features)
-- [**Select Elements**](#select-elements)
-- [**Data Formatting**](#data-formatting)
-- [**Data Transforms**](#data-transforms)
-- [**Input Formats**](#input-formats)
-- [**Callback**](#callback)
+  - [**Select Elements**](#select-elements)
+  - [**Data Formatting**](#data-formatting)
+  - [**Data Transforms**](#data-transforms)
+  - [**Input Formats**](#input-formats)
+  - [**Callbacks**](#callbacks)
+  - [**Pagination**](#pagination)
 
 
 # TableGear PHP
@@ -623,7 +624,7 @@ Now any input in the `purchase_date` field will be interpreted as a date! This m
 
 Really, though, this only scratches the surface. Other acceptable input includes: `today`, `tomorrow`, `next Tuesday`, `24 hours ago`, `+1 month`, and `2002年1月3日` (standard Japanese/Chinese format using both half-width and full-width numbers). If you are expecting input in English/European formats (i.e. 3/1/2003 for January 3), you can pass eDate or eTimestamp instead.
 
-### Callback Functions
+### Callbacks
 
 In many cases, updating your data simply requires changing the database. However, there are a few other situations when other actions need to be taken in addition to updating the table itself.
 
