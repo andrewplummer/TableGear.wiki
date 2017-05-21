@@ -88,7 +88,7 @@ Options are passed in the TableGear constructor as the second argument.
 
 |Option|Accepts|Default|Description|
 |------|-------|-------|-----------|
-|hideInputs|Boolean true|This option looks for checkboxes with the name edit[] or delete[]. For edit it will hide the cell that holds the box, and for delete, it will simply hide the checkbox. This is for backward compatibility in browsers without Javascript, and is a feature handled automatically by TableGear.php.|
+|hideInputs|Boolean true|This option looks for checkboxes with the name `edit[]` or `delete[]`. For edit it will hide the cell that holds the box, and for delete, it will simply hide the checkbox. This is for backward compatibility in browsers without Javascript, and is a feature handled automatically by TableGear.php.|
 |rowStriping|Boolean true|Adds the even and odd classes to the rows so they can be styled.|
 |autoSelect|Boolean true|Automatically selects the text when an input or textarea element is focused. Subtle, but cool feature that can save a lot of time.|
 |shorcutKeys|Boolean true|Turns shortcut keys on or off.|
@@ -122,7 +122,7 @@ One of the nicer features of TableGear is the ability to walk through your table
 
 #### Numeric
 
-Sort based on numbers. This is the default, but TableGear will set the data type to "alphabetic" if it sees non-numeric data in the cells, so you can set this to override. A good example of a time to use this is for a column with prices that includes a dollar sign "$". TableGear will ignore any non-numeric data and sort based on the number.
+Sort based on numbers. This is the default, but TableGear will set the data type to `alphabetic` if it sees non-numeric data in the cells, so you can set this to override. A good example of a time to use this is for a column with prices that includes a dollar sign `$`. TableGear will ignore any non-numeric data and sort based on the number.
 
 #### Alphabetic
 
@@ -130,15 +130,15 @@ Sort in A-Z order (not case-sensitive). Again, TableGear will detect this type a
 
 #### Memory
 
-Sort based on computer memory sizes. This type will sort "16kb" before "15mb", etc.
+Sort based on computer memory sizes. This type will sort `16kb` before `15mb`, etc.
 
 #### Date
 
-Sort based on date. This type will sort "April 3, 2002" after "March 4, 2001", etc. This type is quite clever, and will sort many different date formats, including Asian dates.
+Sort based on date. This type will sort `April 3, 2002` after `March 4, 2001`, etc. This type is quite clever, and will sort many different date formats, including Asian dates.
 
 #### eDate
 
-Same as date, but assumes English/European style dates in the case of the ambiguous format "1/6/2008" (ie. June 1, 2008).
+Same as date, but assumes English/European style dates in the case of the ambiguous format `1/6/2008` (ie. June 1, 2008).
 
 To sort by these data types, simply add the class to the appropriate header, for example sortable date. If you don't specify a data type, TableGear will assume a numeric type unless there is non-numeric data in the cells, in which case the type will be set to alphabetic.
 
