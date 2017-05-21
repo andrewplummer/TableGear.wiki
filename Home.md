@@ -1,3 +1,3 @@
-### [PHP Docs](PHP-Docs)
-### [Javascript Docs](Javascript-Docs)
+### [TableGear.php](TableGear.php)
+### [TableGear.js](TableGear.js)
 ### [FAQ](FAQ)
