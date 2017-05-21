@@ -152,11 +152,11 @@ All options are passed to TableGear in the constructor. Much of TableGear's powe
 
 | Name | Description |
 |------|-------------|
-|url|Form submit url. Default is PHP_SELF.|
-|method|Form submit method. Default is "post".|
+|url|Form submit url. Default is `PHP_SELF`.|
+|method|Form submit method. Default is `post`.|
 |id|ID attribute for the form. Default is null.|
 |class|Class attribute for the form. Default is null.|
-|submit|Submit button text. Default is "Update".|
+|submit|Submit button text. Default is `Update`.|
 
 ## Custom Data Types
 
@@ -172,7 +172,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-Column Array - A "column array" is an array of either field names as they appear in the data, or column numbers as they appear in the table. Either can be used so if, for example, you want to make both the "quantity" column and the 3rd column in the table sortable, you would pass the following option:
+Column Array - A "column array" is an array of either field names as they appear in the data, or column numbers as they appear in the table. Either can be used so if, for example, you want to make both the `quantity` column and the 3rd column in the table sortable, you would pass the following option:
 
 ```php
 $tg = new TableGear(array(
@@ -180,7 +180,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-Column Object - A "column object" is similar to a column array, except that it is an "object", so columns are specified as keys in the array. This is required when more arguments are needed. The footers option lets you add custom footers to your table, and takes a column object, so if you wanted to add footers to the "quantity" column and the 3rd column in the table, you would pass a column object for this:
+Column Object - A "column object" is similar to a column array, except that it is an "object", so columns are specified as keys in the array. This is required when more arguments are needed. The footers option lets you add custom footers to your table, and takes a column object, so if you wanted to add footers to the `quantity` column and the 3rd column in the table, you would pass a column object for this:
 
 ```php
 $tg = new TableGear(array(
@@ -196,7 +196,7 @@ In addition to names and numbers, you can also pass the constants EDIT or DELETE
 Note that the data that is passed to each column, in this case "Quantity", and "I'm Column Three!", is contextual. Here it is a string, but depending on what is required it could be an array or another object.
 
 
-HTML Object - HTML objects are a very cool feature of TableGear, and can be a very powerful tool. They are objects that represent an HTML element. Each HTML object has three properties: "tag" specifies the element's tag name, "attrib" the element's attributes, and "html" holds the contents. What's cool about these objects is that they are nestable. This means that at any point where HTML objects are allowed, you can have as much of your own custom HTML as you want!
+HTML Object - HTML objects are a very cool feature of TableGear, and can be a very powerful tool. They are objects that represent an HTML element. Each HTML object has three properties: `tag` specifies the element's tag name, `attrib` the element's attributes, and `html` holds the contents. What's cool about these objects is that they are nestable. This means that at any point where HTML objects are allowed, you can have as much of your own custom HTML as you want!
 
 The best example of this is the custom option, which lets you put custom tags at key points. Let's say you wanted to insert complex, nested HTML elements just inside the form tag:
 
@@ -243,7 +243,7 @@ This will inject the following HTML just after the opening form tag:
 
 Passing HTML this way has certain advantages, including quickly parsing the HTML for necessary data (without resorting to regular expressions) and keeping track of indents for readable code. HTML objects really start to shine when working with data transforms, where you can inject data from your database at any point in your own custom HTML tags!
 
-Two more things should be noted about HTML objects. First, despite being called "objects", they will always occur in an HTML context, so you can actually pass a string instead of an object. An example of where you would want to pass an HTML object as a string is the editRowLabel option, where you will most likely just want to output text inside the label element. Second, inline elements like "span" and "a" will still need to be written out as HTML, as they occur randomly inside text nodes.
+Two more things should be noted about HTML objects. First, despite being called "objects", they will always occur in an HTML context, so you can actually pass a string instead of an object. An example of where you would want to pass an HTML object as a string is the editRowLabel option, where you will most likely just want to output text inside the label element. Second, inline elements like `span` and `a` will still need to be written out as HTML, as they occur randomly inside text nodes.
 
 
 Parameter String - Three of the more advanced options in TableGear, selects, formatting, and inputFormat, are highly customizable and require a number of parameters. To pass them, you can use a parameter string in the following format:
@@ -292,7 +292,7 @@ This method splices a column of data into your table from another source.
 
 $array must be a plain, non-associative array. If the length of $array is shorter than the number of rows in the table, it will inject blank cells to fill up the column. If it is longer than the number of rows in the table, the data will be truncated.
 
-$position can be a number specifying the position to inject the column, or a string: "first", "last", "before", or "after". "First" injects the data into the first column in the table, "last" the last. "Before" and "after" inject the data relative to other fields, specified in square brackets: "before[someField]".
+$position can be a number specifying the position to inject the column, or a string: `first`, `last`, `before`, or `after`. `first` injects the data into the first column in the table, `last` the last. `before` and `after` inject the data relative to other fields, specified in square brackets: `before[someField]`.
 
 $fieldName provides a name for the new column, which is used in the headers, as well as for specifying options using column objects.
 
@@ -304,7 +304,7 @@ This method will shift a column to a new position. This is so that you can adjus
 
 $column is the column in the table, specified by either a string field name or a number.
 
-$position can be a number specifying the position to inject the column, or a string: "first", "last", "before", or "after". "First" injects the column into the first column in the table, "last" the last. "Before" and "after" inject the column relative to other fields, specified in square brackets: "before[someField]".
+$position can be a number specifying the position to inject the column, or a string: `first`, `last`, `before`, or `after`. `first` injects the column into the first column in the table, `last` the last. `before` and `after` inject the column relative to other fields, specified in square brackets: `before[someField]`.
 
 You can pass the shortcut shiftColumns to the constructor, which will call shiftColumn() for each item:
 
@@ -320,7 +320,7 @@ $tg = new TableGear(array(
 TableGear->getJavascript(library)
 ```
 
-Gets the Javascript necessary to initialize the table. library may be either "jquery" or "mootools".
+Gets the Javascript necessary to initialize the table. library may be either `jquery` or `mootools`.
 
 ## Advanced Features
 
@@ -328,7 +328,7 @@ The standard features of TableGear are useful, but the advanced features are wha
 
 ### Adding Select Elements
 
-Let's say you have a field "body_parts" in your database, and you want to limit the input for this field to: "head", "shoulders", "knees", and "toes". This is the perfect job for a select element. You can pass TableGear this select element using the selects option. Use a column object to specify the field, then pass an array to represent the select:
+Let's say you have a field `body_parts` in your database, and you want to limit the input for this field to: `head`, `shoulders`, `knees`, and `toes`. This is the perfect job for a select element. You can pass TableGear this select element using the selects option. Use a column object to specify the field, then pass an array to represent the select:
 
 ```php
 $tg = new TableGear(array(
@@ -381,7 +381,7 @@ Okay...that's all good, but what if you're using sequential numbers, and don't w
 |range|0|The total number of option elements that you want to be inside the select element. Does not have any effect if abs is true.|
 |abs|false|Defines absolute values. When true, option elements will be the same in every cell, otherwise they will be incremented relative to the current data.|
 
-Let's try it out! Say you want to edit the "age" field of a site for teenagers:
+Let's try it out! Say you want to edit the `age` field of a site for teenagers:
 
 ```php
 $tg = new TableGear(array(
@@ -417,7 +417,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-The sub-parameter abs is false by default, so we will get a different select element depending on what value is currently in the table. Let's say the value of "henchmen" in row 55 is 5345. This will result in the following select element for that row:
+The sub-parameter abs is false by default, so we will get a different select element depending on what value is currently in the table. Let's say the value of `henchmen` in row 55 is 5345. This will result in the following select element for that row:
 
 ```html
 <select name="henchmen55">
@@ -433,7 +433,7 @@ The sub-parameter abs is false by default, so we will get a different select ele
 </select>
 ```
 
-Since the option elements are relative to the data and we specified 4 as the range, the current value is now the mid-point with four option elements on either side. But now let's see what happens if the current value for "henchmen" in row 342 is 2:
+Since the option elements are relative to the data and we specified 4 as the range, the current value is now the mid-point with four option elements on either side. But now let's see what happens if the current value for `henchmen` in row 342 is 2:
 
 ```html
 <select name="henchmen342">
@@ -450,7 +450,7 @@ Since we specified the min parameter as 1, the option values will never fall out
 
 As you can see, increment is a powerful tool for quickly injecting incremented select elements into your tables. If you experiment with it, you'll find that it has even more potential than meets the eye. As an example, the sub-parameters can be decimals as well as whole numbers, so you could potentially create a select that begins at 4.25 and increments up to 10.75 in steps of .25 each (good if you're counting quarters).
 
-But wait, it gets even better! Although increment requires numeric values to be incrementable, data formatting can be applied on top of this to change the way this data is represented. For example, if you had a "date" field in your database that was in TIMESTAMP format, you could use increment to create select elements that increment the timestamp by 86400, and apply a "date" data format on top. The result would be a select element that increments by days (i.e. "December 25, 2008", "December 26, 2008", "December 27, 2008", etc.)!
+But wait, it gets even better! Although increment requires numeric values to be incrementable, data formatting can be applied on top of this to change the way this data is represented. For example, if you had a `date` field in your database that was in TIMESTAMP format, you could use increment to create select elements that increment the timestamp by 86400, and apply a `date` data format on top. The result would be a select element that increments by days (i.e. `December 25, 2008`, `December 26, 2008`, `December 27, 2008`, etc.)!
 
 ### Data Formatting
 
@@ -473,7 +473,7 @@ If the data sitting in your database is exactly the way you want it to be displa
 |camel|false|Makes the unit camel case: "Mb".|
 |space|false|Adds a space between the number and the unit: "24 kb".|
 
-Let's try a simple example. We have a field "cost" in our database that needs to be put into the format "$X.XX USD". The formatting option itself takes a column object, so we give it:
+Let's try a simple example. We have a field `cost` in our database that needs to be put into the format `$X.XX USD`. The formatting option itself takes a column object, so we give it:
 
 ```php
 $tg = new TableGear(array(
@@ -484,7 +484,7 @@ $tg = new TableGear(array(
 ));
 ```
 
-When data occurs in the "cost" column of our table, it will be formatted to make sense as currency:
+When data occurs in the `cost` column of our table, it will be formatted to make sense as currency:
 
 ```
 1.99    -> $1.99 USD
@@ -501,7 +501,7 @@ One of the cool features of the TableGear package is that after a data format is
 
 The formatting option is designed to handle situations where your raw data needs to be tweaked just a bit to be understandable to the user. But what about situations where the data in your database is just a reference – something that would make no sense to display to the user in the first place?
 
-A good example of this is filenames. Let's say you have a database table called "products", and a thumbnail for each product sitting on the server. Displaying the data "thumbnail3242.jpg" to the user isn't that useful – you need to make it point to something. This is where the transform option can help.
+A good example of this is filenames. Let's say you have a database table called `products`, and a thumbnail for each product sitting on the server. Displaying the data `thumbnail3242.jpg` to the user isn't that useful – you need to make it point to something. This is where the transform option can help.
 
 transform is different from formatting in that it doesn't take any parameters. Instead, it accepts an HTML object that contains any additional HTML (or text) that you want to use to transform your data. Inside this HTML object, you specify where your data should occur by using the token {DATA}:
 
@@ -527,7 +527,7 @@ Let's look at what's going on here. First, just like formatting, we passed trans
 <img src="/path/to/thumbnails/somefile.jpg" alt="My thumbnail." />
 ```
 
-...and somefile.jpg is automatically replaced by the filename in the database...simple! Now we can inject {DATA} anywhere in our HTML (including attributes like "src").
+...and somefile.jpg is automatically replaced by the filename in the database...simple! Now we can inject {DATA} anywhere in our HTML (including attributes like `src`).
 
 But what else can we do? In addition to {DATA} itself, there are some other tokens that may come in handy:
 
@@ -566,9 +566,9 @@ In the table, it's in column #3." />
 
 We can now use any (or none) of these available values – just by using the token! As you can see, the token {RANDOM} can be useful to prevent caching.
 
-There is one other token to talk about: {ASSOCIATED}. Although transform takes an HTML object, there is one special parameter that you can add to your HTML objects alongside "tag", "attrib", and "html", which is "associate". This will associate a field in the database so that you can access it inside that HTML object.
+There is one other token to talk about: {ASSOCIATED}. Although transform takes an HTML object, there is one special parameter that you can add to your HTML objects alongside `tag`, `attrib`, and `html`, which is `associate`. This will associate a field in the database so that you can access it inside that HTML object.
 
-This is complicated to explain, but easy to understand through example. Let's say that as in the previous example, the field "thumbnail" holds the filename of a thumbnail on the server. Additionally, the field "item" holds the name of the item. You can access this information by associating the field:
+This is complicated to explain, but easy to understand through example. Let's say that as in the previous example, the field `thumbnail` holds the filename of a thumbnail on the server. Additionally, the field `item` holds the name of the item. You can access this information by associating the field:
 
 ```php
 $tg = new TableGear(array(
@@ -592,7 +592,7 @@ This will output something like:
 <img src="/path/to/thumbnails/thumbnail35.jpg" alt="Image of Oldskool Betamax VCR" />
 ```
 
-Make sure you remember that in the HTML object the parameter is "associate", but the token is {ASSOCIATED} with a "D". Also, note that this will associate that field for all attributes and html inside that HTML object. Since HTML objects are nestable, this means that you can assign one associated field, and reuse it with the {ASSOCIATED} token as much as you want in all your HTML down the line. If you wanted, you could then choose to override the top-level associated field at the last minute by redeclaring "associated" in a nested HTML object. Play around with it – you'll find it's quite flexible.
+Make sure you remember that in the HTML object the parameter is `associate`, but the token is {ASSOCIATED} with a `D`. Also, note that this will associate that field for all attributes and html inside that HTML object. Since HTML objects are nestable, this means that you can assign one associated field, and reuse it with the {ASSOCIATED} token as much as you want in all your HTML down the line. If you wanted, you could then choose to override the top-level associated field at the last minute by redeclaring `associated` in a nested HTML object. Play around with it – you'll find it's quite flexible.
 
 ### Input Formats
 
@@ -607,7 +607,7 @@ Since computers are not capable of reading minds (yet), the abilities of inputFo
 |eDate|string|"Y-m-d H:i:s"|These are both the same as date and timestamp, but in the case of the ambiguous format XX/XX/YY(YY), defaults to English (European) date formats over US ones. This means that 1/4/2008 will be "April 1, 2008", not "January 4, 2008".|
 |eTimestamp|none|-|
 |numeric|none|-|This will get a numeric value from user input. This means that the input "$53,244.25 US dollars" would result in the numeral 53244.25.|
-|Let's say we want to have a field in our database called "purchase_date" that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: "Monday January 1, 2008". As with formatting and transform, we begin by passing a column object:|
+|Let's say we want to have a field in our database called `purchase_date` that accepts a wide range of user input. Once we have this input, we want to store it in the database in the format: "Monday January 1, 2008". As with formatting and transform, we begin by passing a column object:|
 
 ```php
 $tg = new TableGear(array(
@@ -619,11 +619,11 @@ $tg = new TableGear(array(
 ));
 ```
 
-The parameter we passed for "purchase_date" tells TableGear that we want to accept user input in a date format, and store it in the database in the format l F j, Y, which is a format for PHP's date() function (for more information on this format, see the PHP documentation). If we had simply passed date as our parameter without the square brackets, the data would be stored in the standard MySQL format.
+The parameter we passed for `purchase_date` tells TableGear that we want to accept user input in a date format, and store it in the database in the format l F j, Y, which is a format for PHP's date() function (for more information on this format, see the PHP documentation). If we had simply passed date as our parameter without the square brackets, the data would be stored in the standard MySQL format.
 
-Now any input in the "purchase_date" field will be interpreted as a date! This means that the user can enter "January 3, 2002", "1/3/2002", or "2002-01-03". They will all be interpreted the same, and end up in the same format in the database.
+Now any input in the `purchase_date` field will be interpreted as a date! This means that the user can enter `January 3, 2002`, `1/3/2002`, or `2002-01-03`. They will all be interpreted the same, and end up in the same format in the database.
 
-Really, though, this only scratches the surface. Other acceptable input includes: "today", "tomorrow", "next Tuesday", "24 hours ago", "+1 month", and "2002年1月3日" (standard Japanese/Chinese format using both half-width and full-width numbers). If you are expecting input in English/European formats (i.e. 3/1/2003 for January 3), you can pass eDate or eTimestamp instead.
+Really, though, this only scratches the surface. Other acceptable input includes: `today`, `tomorrow`, `next Tuesday`, `24 hours ago`, `+1 month`, and `2002年1月3日` (standard Japanese/Chinese format using both half-width and full-width numbers). If you are expecting input in English/European formats (i.e. 3/1/2003 for January 3), you can pass eDate or eTimestamp instead.
 
 ### Callback Functions
 
@@ -652,11 +652,11 @@ $tg = new TableGear(array(
 ));
 ```
 
-This code will tell TableGear that every time a row is deleted from the database, call function "foo", so that you can delete the file. The function will be passed 4 arguments. $key is the primary key for the affected row, $previous is an object holding the previous data (more below), $updated is the updated data (in the case of update and insert only), and $ref is a reference to the TableGear instance.
+This code will tell TableGear that every time a row is deleted from the database, call function `foo`, so that you can delete the file. The function will be passed 4 arguments. $key is the primary key for the affected row, $previous is an object holding the previous data (more below), $updated is the updated data (in the case of update and insert only), and $ref is a reference to the TableGear instance.
 
-You will probably notice that in this code we are assuming our "thumbnail" files are neatly based on the primary key of the database. This would be ideal, but it may be possible that the files are randomly named on the server. In this case, we need to know what the previous filename was in order to delete it. We can use the $previous object to get this data.
+You will probably notice that in this code we are assuming our `thumbnail` files are neatly based on the primary key of the database. This would be ideal, but it may be possible that the files are randomly named on the server. In this case, we need to know what the previous filename was in order to delete it. We can use the $previous object to get this data.
 
-However, there is one "gotcha" for the "onDelete" callback function. If we are simply deleting the data, we won't know what was in the row before we delete it. For this somewhat special case, pass the getPrevious parameter inside callback to grab the data in the row before it is affected and pass it to the callback function, like this:
+However, there is one "gotcha" for the `onDelete` callback function. If we are simply deleting the data, we won't know what was in the row before we delete it. For this somewhat special case, pass the getPrevious parameter inside callback to grab the data in the row before it is affected and pass it to the callback function, like this:
 
 ```php
 function foo($key, $previous, $updated, $ref){
@@ -688,7 +688,7 @@ $tg = new TableGear(array(
   )
 );
 
-In addition to perPage, you can also pass in prev and next as the text for your "prev" and "next" links. Finally, the param linkCount is the amount of numbered page links on each side of the current page. The default of 5 will produce a maximum of five links on either side of the current page.
+In addition to perPage, you can also pass in prev and next as the text for your `prev` and `next` links. Finally, the param linkCount is the amount of numbered page links on each side of the current page. The default of 5 will produce a maximum of five links on either side of the current page.
 
 $tg = new TableGear(array(
   "pagination" => array(
@@ -699,5 +699,3 @@ $tg = new TableGear(array(
     )
   )
 );
-
-© Andrew Plummer
