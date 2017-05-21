@@ -3,6 +3,7 @@
 - [**Usage**](#usage)
 - [**Options**](#options)
 - [**Methods**](#methods)
+  - [**Update**](#update)
 - [**Other Features**](#other-features)
   - [**Shortcut Keys**](#shortcut-keys)
   - [**Sortable Data Types**](#sortable-data-types)
